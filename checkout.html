@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheckOut</title>
+    <link href="checkout.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="checkout-container">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="checkout-card">
+            <div id="cartItems"></div>
+
+            <div id="summarySection" class="summary-section" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="completeCheckout()">
+                    <i class="bi bi-check-circle me-2"></i>Complete Purchase
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Order Confirmed!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        onclick="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <h4>Thank you for your purchase!</h4>
+                    <p>Your order has been successfully placed.</p>
+                    <p class="text-muted">Order Total: <strong id="modalTotal">$0.00</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" onclick="returnToHome()">Return to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="checkout.js"></script>
+
+</html>

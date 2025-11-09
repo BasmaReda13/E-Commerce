@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZuriStore</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="stylehome.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1 class="logo">ZuriStore</h1>
+
+      <div class="search-box" role="search" aria-label="Search products">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search products..."
+          aria-label="Search products"
+        />
+        <button id="searchBtn" type="button" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+
+      <nav class="navigation" role="navigation" aria-label="Main navigation">
+        <a href="login.html" id="loginLink">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+
+        <a href="register.html" id="registerLink">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </a>
+
+        <a href="cart.html" class="cart-link" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+
+        <!-- User Profile -->
+        <div id="userProfile" class="user-profile">
+          <i id="userIcon" class="fa-solid fa-user"></i>
+          <span id="userName"></span>
+
+          <!-- Dropdown -->
+          <div class="dropdown" id="profileDropdown" role="menu">
+            <div class="profile-info">
+              <i class="fa-solid fa-user-circle fa-3x"></i>
+              <p id="dropdownName"></p>
+              <p id="dropdownEmail"></p>
+            </div>
+            <hr />
+            <button id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div id="productList" class="product-list" aria-live="polite"></div>
+    </main>
+
+    <script src="scripthome.js"></script>
+  </body>
+</html>

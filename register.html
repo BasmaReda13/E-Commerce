@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="form-container">
+      <h2>Register</h2>
+      <input type="text" id="regName" placeholder="Name" />
+      <input type="email" id="regEmail" placeholder="Email" />
+      <input type="password" id="regPassword" placeholder="Password" />
+      <button type="button" onclick="register()">Register</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+
+    <script>
+      function register() {
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const pass = document.getElementById("regPassword").value; // ❌ بدون trim
+
+        if (name && email && pass) {
+          const user = {
+            username: name,
+            email: email,
+            password: pass,
+          };
+          localStorage.setItem("user", JSON.stringify(user));
+
+          localStorage.setItem("isLoggedIn", "true");
+          localStorage.setItem(
+            "loggedUser",
+            JSON.stringify({
+              username: name,
+              email: email,
+            })
+          );
+
+          alert("Registration successful!");
+          window.location.href = "home.html";
+        } else {
+          alert("Please fill all fields");
+        }
+      }
+    </script>
+  </body>
+</html>
